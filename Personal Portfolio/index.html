@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Udemeobong Umoh — Portfolio</title>
+
+  <!-- Inter font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #F7F7F8;
+      --charcoal: #111827;
+      --muted: #6B7280;
+      --accent: #0EA5A4; /* deep teal */
+      --footer: #0F1724;
+      --radius: 12px;
+      --container: 1100px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg);
+      color:var(--charcoal);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      font-size:16px;
+    }
+
+    .wrap{max-width:var(--container); margin:0 auto; padding:48px 24px;}
+
+    /* Nav */
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      padding-top:18px;
+      padding-bottom:18px;
+    }
+    .brand{font-weight:800; letter-spacing:1px; font-size:18px;}
+    nav{font-size:14px; text-transform:uppercase; letter-spacing:2px;}
+    nav a{color:var(--muted); text-decoration:none; margin-left:18px;}
+    nav a:hover{color:var(--charcoal); text-decoration:underline; text-underline-offset:6px; text-decoration-thickness:1px}
+
+    /* Hero */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 300px;
+      gap:48px;
+      align-items:center;
+      padding-top:60px;
+      padding-bottom:60px;
+    }
+    .hero-left h1{
+      margin:0;
+      font-size:64px;
+      font-weight:900;
+      letter-spacing:1px;
+      color:var(--charcoal);
+      text-transform:uppercase;
+      line-height:0.95;
+    }
+    .tagline{margin-top:14px; color:var(--muted); font-weight:500; font-size:18px;}
+    .cta{
+      margin-top:24px;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      background:var(--accent);
+      color:white;
+      padding:12px 20px;
+      border-radius:8px;
+      box-shadow:0 6px 18px rgba(14,165,164,0.12);
+      text-decoration:none;
+      font-weight:600;
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .cta:hover{ transform:translateY(-4px); box-shadow:0 14px 30px rgba(14,165,164,0.12) }
+
+    .hero-right{display:flex; justify-content:flex-end;}
+    .avatar{
+      width:140px; height:140px; border-radius:999px;
+      background:linear-gradient(135deg,#e6f7f6,#dff3f2);
+      display:flex; align-items:center; justify-content:center;
+      font-weight:700; color:var(--charcoal); box-shadow: 0 8px 24px rgba(17,24,39,0.06);
+      border: 6px solid white;
+    }
+
+    /* Projects */
+    section{padding-top:100px; padding-bottom:100px}
+    .section-title{font-size:20px; font-weight:700; margin-bottom:28px;}
+    .projects{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:28px;
+      align-items:start;
+    }
+    .card{
+      background:white;
+      border-radius:var(--radius);
+      overflow:hidden;
+      box-shadow:0 6px 18px rgba(17,24,39,0.04);
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .card:hover{ transform:translateY(-8px); box-shadow:0 18px 40px rgba(17,24,39,0.08) }
+    .thumb{width:100%; aspect-ratio:16/9; background:linear-gradient(90deg,#f3f4f6,#eef2f6); display:block}
+    .card-body{padding:18px}
+    .card-title{font-weight:700; margin:0 0 8px 0}
+    .card-desc{margin:0; color:var(--muted); font-size:14px}
+
+    /* About & stats */
+    .two-col{display:grid; grid-template-columns:1fr 300px; gap:40px; align-items:start}
+    .bio{background:white; padding:28px; border-radius:12px; box-shadow:0 8px 24px rgba(17,24,39,0.03)}
+    .pills{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px}
+    .pill{background:#f1f5f4;padding:8px 12px;border-radius:999px;font-weight:600;color:var(--charcoal);font-size:13px}
+
+    .stats{display:flex; flex-direction:column; gap:16px; background:transparent}
+    .stat{background:white;padding:18px;border-radius:10px;box-shadow:0 6px 18px rgba(17,24,39,0.03); text-align:center}
+    .stat .num{font-size:28px;font-weight:800;color:var(--charcoal)}
+    .stat .label{color:var(--muted); margin-top:6px; font-weight:600; font-size:13px}
+
+    /* Footer / contact strip */
+    footer{
+      margin-top:80px;
+      background:var(--footer);
+      color:white;
+      padding:40px 24px;
+      border-radius:16px;
+    }
+    .contact-row{display:flex; gap:18px; align-items:center; justify-content:space-between; max-width:var(--container); margin:0 auto}
+    .contact-form{display:flex; gap:12px; align-items:center}
+    .input{
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.06);
+      padding:10px 12px; border-radius:8px; color:white; min-width:160px;
+    }
+    .socials{display:flex; gap:12px; align-items:center}
+    .socials .icon{width:36px;height:36px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.06)}
+
+    /* small mobile preview overlay */
+    .mobile-preview{
+      position:fixed; left:28px; bottom:28px; width:120px; height:240px; border-radius:18px;
+      background:white; box-shadow:0 12px 40px rgba(17,24,39,0.12); display:flex; flex-direction:column; overflow:hidden;
+      border:2px solid #f1f5f4;
+    }
+    .mobile-preview .top{height:48px; display:flex; align-items:center; justify-content:space-between; padding:8px 10px; font-weight:700}
+    .hamburger{width:20px; height:2px; background:var(--charcoal); position:relative}
+    .hamburger::before,.hamburger::after{content:''; position:absolute; left:0; right:0; height:2px; background:var(--charcoal)}
+    .hamburger::before{top:-6px} .hamburger::after{top:6px}
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr 220px}
+      .projects{grid-template-columns:repeat(2,1fr)}
+      .two-col{grid-template-columns:1fr}
+      .hero-left h1{font-size:44px}
+    }
+    @media (max-width:640px){
+      .wrap{padding:20px}
+      header{flex-direction:column; align-items:flex-start; gap:10px}
+      nav{order:2}
+      .hero{grid-template-columns:1fr; gap:20px}
+      .hero-right{justify-content:flex-start}
+      .projects{grid-template-columns:1fr}
+      .mobile-preview{display:none}
+    }
+
+    /* subtle grid guides for design (very faint) */
+    .wrap::before{
+      content:"";
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      width:var(--container);
+      height:100%;
+      pointer-events:none;
+      opacity:0.02;
+      background-image:linear-gradient(to right, rgba(0,0,0,0.04) 1px, transparent 1px);
+      background-size:80px 100%;
+      clip-path:inset(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">UNUNUNIUM</div>
+      <nav>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-left">
+          <h1>ALEX UNUNU</h1>
+          <div class="tagline">Product Designer &amp; Front-end Developer</div>
+          <a class="cta" href="#work">View Work →</a>
+        </div>
+
+        <div class="hero-right">
+          <div class="avatar">AU</div>
+        </div>
+      </section>
+
+      <section id="work">
+        <div class="section-title">Selected Projects</div>
+        <div class="projects">
+          <article class="card">
+            <div class="thumb"></div>
+            <div class="card-body">
+              <h3 class="card-title">E-commerce Redesign</h3>
+              <p class="card-desc">Conversion-first product design for a mobile-first store.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="thumb"></div>
+            <div class="card-body">
+              <h3 class="card-title">Landing System</h3>
+              <p class="card-desc">Reusable marketing components with A/B variants.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="thumb"></div>
+            <div class="card-body">
+              <h3 class="card-title">Design System</h3>
+              <p class="card-desc">Atomic components and token-driven themes.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="section-title">About</div>
+        <div class="two-col">
+          <div class="bio">
+            <p><strong>I'm Alex</strong> — I design simple interfaces and build them with HTML &amp; CSS. I focus on clear hierarchy, purposeful microcopy, and interaction that respects the user's time. I work across product teams to ship measurable improvements.</p>
+            <div class="pills">
+              <span class="pill">HTML</span>
+              <span class="pill">CSS</span>
+              <span class="pill">JavaScript</span>
+              <span class="pill">React</span>
+            </div>
+          </div>
+
+          <aside class="stats">
+            <div class="stat">
+              <div class="num">6+</div>
+              <div class="label">Years experience</div>
+            </div>
+            <div class="stat">
+              <div class="num">24</div>
+              <div class="label">Projects</div>
+            </div>
+            <div class="stat">
+              <div class="num">12</div>
+              <div class="label">Clients</div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer id="contact">
+    <div class="contact-row">
+      <div>
+        <div style="font-weight:800;font-size:18px;margin-bottom:8px">Let’s work together</div>
+        <div style="color:rgba(255,255,255,0.85)">Email: hello@alexununu.dev</div>
+      </div>
+
+      <div class="contact-form">
+        <input class="input" placeholder="Name" />
+        <input class="input" placeholder="Email" />
+        <button class="cta" style="background:white;color:var(--footer); padding:10px 14px;">Send</button>
+      </div>
+    </div>
+
+    <div style="max-width:var(--container); margin:22px auto 0; display:flex; justify-content:space-between; align-items:center; color:rgba(255,255,255,0.6); font-size:13px">
+      <div>© 2025 Alex Ununu</div>
+      <div class="socials">
+        <div class="icon">in</div>
+        <div class="icon">gh</div>
+        <div class="icon">tw</div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-preview" aria-hidden="true">
+    <div class="top">
+      <div style="font-size:13px;">ALEX</div>
+      <div class="hamburger"></div>
+    </div>
+    <div style="flex:1; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:12px">
+      Mobile preview
+    </div>
+  </div>
+</body>
+</html>

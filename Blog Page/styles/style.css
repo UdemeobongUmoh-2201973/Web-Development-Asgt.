@@ -1,0 +1,48 @@
+* {
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    padding: 4em;
+    justify-content: center;
+}
+
+h1 {
+    text-align: center;
+}
+
+li {
+    padding-bottom: .5em;
+}
+
+.main-section {
+    display: flex;
+    gap: 5vw;
+}
+
+.left {
+    display: flex;
+    flex-direction: column;
+    width: 75vw;
+    gap: 1em;
+}
+
+
+.nav-bar {
+    display: flex;
+    flex-direction: row;
+    padding-left: 30%;
+    width: 40%;
+    justify-content: space-between;
+    margin-bottom: 4em;
+}
+
+.blog-piece {
+    width: 90%;
+    padding: 1em;
+    background-color: #eef;
+    border-radius: 1.5em;
+    box-shadow: black;
+}
